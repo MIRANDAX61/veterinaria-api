@@ -4,6 +4,7 @@ import { VeterinarioService } from './veterinario.service.js';
 
 @Module({
   controllers: [VeterinarioController],
-  providers: [VeterinarioService]
+  providers: [VeterinarioService],
+  exports: [VeterinarioService]
 })
 export class VeterinarioModule {}

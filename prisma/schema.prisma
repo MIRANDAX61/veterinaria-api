@@ -12,16 +12,6 @@ enum Role {
   ADMIN
 }
 
-model User {
-  id       Int    @id @default(autoincrement())
-  email    String @unique
-  password String  @default("0123456")
-  role     Role
-  veterinario Veterinario?
-
-  @@map("users")
-}
-
 
 model Propietario {
   id  Int   @id @default(autoincrement())
@@ -48,8 +38,8 @@ model Veterinario {
   nombre String
   telefono String
   correo String @unique
-  userId            Int                 @unique
-  user User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  password String
+  role Role   @default(VETERINARIO)
   historial_visitas Historial_visitas[]
   @@map("veterinarios")
 }

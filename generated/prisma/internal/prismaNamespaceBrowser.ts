@@ -51,7 +51,6 @@ export const AnyNull = runtime.AnyNull
 
 
 export const ModelName = {
-  User: 'User',
   Propietario: 'Propietario',
   Mascota: 'Mascota',
   Veterinario: 'Veterinario',
@@ -74,16 +73,6 @@ export const TransactionIsolationLevel = runtime.makeStrictEnum({
 } as const)
 
 export type TransactionIsolationLevel = (typeof TransactionIsolationLevel)[keyof typeof TransactionIsolationLevel]
-
-
-export const UserScalarFieldEnum = {
-  id: 'id',
-  email: 'email',
-  password: 'password',
-  role: 'role'
-} as const
-
-export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]
 
 
 export const PropietarioScalarFieldEnum = {
@@ -113,7 +102,8 @@ export const VeterinarioScalarFieldEnum = {
   nombre: 'nombre',
   telefono: 'telefono',
   correo: 'correo',
-  userId: 'userId'
+  password: 'password',
+  role: 'role'
 } as const
 
 export type VeterinarioScalarFieldEnum = (typeof VeterinarioScalarFieldEnum)[keyof typeof VeterinarioScalarFieldEnum]

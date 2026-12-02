@@ -20,8 +20,13 @@ async function bootstrap() {
   );
    app.useGlobalFilters(new PrismaExceptionFilter())
   const config = new DocumentBuilder()
-    .setTitle('Cats example')
-    .setDescription('The cats API description')
+    .setTitle('Api Veterinario')
+    .setDescription('Una api de veterinarios')
+    .setVersion('1.0')
+    .addBearerAuth()
+     .build();
+    const document = SwaggerModule.createDocument(app, config)
+    SwaggerModule.setup('api/docs', app, document)
   await app.listen(process.env.PORT ?? 3000);
 }
 await bootstrap();

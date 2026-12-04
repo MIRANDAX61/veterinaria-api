@@ -49,12 +49,15 @@ export async function getRecetaById(req: Request, res: Response) {
 
 // POST: Crear una receta con varios medicamentos
 export async function createReceta(req: Request, res: Response) {
-  const { mascota_id, medicamentos } = req.body as CreateRecetaInput;
+  const { mascota_id, medicamento_id } = req.body as {
+    mascota_id: number;
+    medicamento_id: number;
+  };
 
   try {
     const newReceta = await RecetaModel.create(
       mascota_id,
-      medicamentos
+      medicamento_id
     );
 
     res.status(201).json({
@@ -82,12 +85,15 @@ export async function updateReceta(req: Request, res: Response) {
       return;
     }
 
-    const { mascota_id, medicamentos } = req.body as UpdateRecetaInput;
+    const { mascota_id, medicamento_id } = req.body as {
+      mascota_id?: number;
+      medicamento_id?: number;
+    };
 
     const recetaActualizada = await RecetaModel.update(
       id,
       mascota_id,
-      medicamentos
+      medicamento_id
     );
 
     res.status(200).json({
@@ -107,14 +113,7 @@ export async function updateReceta(req: Request, res: Response) {
 
       if (error.code === "P2003") {
         res.status(400).json({
-          error: "La mascota o uno de los medicamentos no existe",
-        });
-        return;
-      }
-
-      if (error.code === "P2002") {
-        res.status(409).json({
-          error: "La receta contiene medicamentos duplicados",
+          error: "La mascota o el medicamento no existe",
         });
         return;
       }
@@ -126,6 +125,7 @@ export async function updateReceta(req: Request, res: Response) {
     });
   }
 }
+
 
 
 export async function deleteReceta(req: Request, res: Response) {

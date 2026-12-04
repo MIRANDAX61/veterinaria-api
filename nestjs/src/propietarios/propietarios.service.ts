@@ -13,22 +13,30 @@ export class PropietariosService {
   }
 
   findAll() {
-    return this.prisma.propietario.findMany({ orderBy: { id: 'asc' } });
-  }
-
-  async findOne(id: number) {
-    const propietario = await this.prisma.propietario.findUnique({
-      where: { id },
+  return this.prisma.propietario.findMany({
+      include: {
+        mascotas: true,
+      },
+      orderBy: { id: 'asc' },
     });
-
-    if (!propietario) {
-      throw new NotFoundException(
-        `Propietario con ID ${id} no encontrado`,
-      );
-    }
-
-    return propietario;
   }
+
+async findOne(id: number) {
+  const propietario = await this.prisma.propietario.findUnique({
+    where: { id },
+    include: {
+      mascotas: true,
+    },
+  });
+
+  if (!propietario) {
+    throw new NotFoundException(
+      `Propietario con ID ${id} no encontrado`,
+    );
+  }
+
+  return propietario;
+}
 
   update(id: number, updatePropietarioDto: UpdatePropietarioDto) {
     return this.prisma.propietario.update({ where: { id }, data: updatePropietarioDto, });

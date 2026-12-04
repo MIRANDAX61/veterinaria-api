@@ -8,11 +8,13 @@ import {
   Delete,
   ParseIntPipe,
 } from '@nestjs/common';
+import { ApiTags } from '@nestjs/swagger';
 
 import { RecetasService } from './recetas.service.js';
 import { CreateRecetaDto } from './dto/create-receta.dto.js';
 import { UpdateRecetaDto } from './dto/update-receta.dto.js';
 
+@ApiTags('Recetas')
 @Controller('recetas')
 export class RecetasController {
   constructor(

@@ -2,26 +2,38 @@ import { Controller, Get, Post, Body, Patch, Param, Delete, ParseIntPipe } from 
 import { PropietariosService } from './propietarios.service.js';
 import { CreatePropietarioDto } from './dto/create-propietario.dto.js';
 import { UpdatePropietarioDto } from './dto/update-propietario.dto.js';
+import {
+  ApiTags,
+  ApiOperation,
+  ApiCreatedResponse,
+  ApiOkResponse,
+  ApiNotFoundResponse,
+} from '@nestjs/swagger';
 
+@ApiTags('Propietarios')
 @Controller('propietarios')
 export class PropietariosController {
   constructor(private readonly propietariosService: PropietariosService) {}
 
+  @ApiOperation({ summary: 'Registrar un nuevo propietario' })
   @Post()
   create(@Body() createPropietarioDto: CreatePropietarioDto) {
     return this.propietariosService.create(createPropietarioDto);
   }
 
+  @ApiOperation({ summary: 'Obtener todos los propietarios' })
   @Get()
   findAll() {
     return this.propietariosService.findAll();
   }
 
+  @ApiOperation({ summary: 'Consultar propietario por ID' })
   @Get(':id')
   findOne(@Param('id', ParseIntPipe) id: number) {
     return this.propietariosService.findOne(id);
   }
 
+  @ApiOperation({ summary: 'Actualizar información de un propietario' })
   @Patch(':id')
   update(
     @Param('id', ParseIntPipe) id: number,
@@ -30,6 +42,7 @@ export class PropietariosController {
     return this.propietariosService.update(id, updatePropietarioDto);
   }
 
+  @ApiOperation({ summary: 'Eliminar un propietario' })
   @Delete(':id')
   remove(@Param('id', ParseIntPipe) id: number) {
     return this.propietariosService.remove(id);

@@ -1,10 +1,14 @@
 import { Module } from '@nestjs/common';
+import { ConfigModule } from '@nestjs/config';
 import { createObserveModule } from '@nestjs/observe';
 import { AppController } from './app.controller.js';
 import { AppService } from './app.service.js';
 import { PrismaModule } from './prisma/prisma.module.js';
 import { MedicamentosModule } from './medicamentos/medicamentos.module.js';
 import { RecetasModule } from './recetas/recetas.module.js';
+import { PropietariosModule } from './propietarios/propietarios.module.js';
+import { AuthModule } from './auth/auth.module.js';
+import { MascotasModule } from './mascotas/mascotas.module.js';
 
 export const { ObserveModule, ObserveInstrument } = createObserveModule();
 
@@ -18,9 +22,13 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
       appSecret: process.env.OBSERVE_APP_SECRET ?? 'YOUR_APP_SECRET',
       serviceId: 'api-veterinaria-nestjs',
     }),
+    ConfigModule.forRoot({ isGlobal: true }),
     PrismaModule,
     MedicamentosModule,
-    RecetasModule, 
+    RecetasModule,
+    AuthModule,
+    PropietariosModule,
+    MascotasModule, 
   ],
   controllers: [AppController],
   providers: [AppService],

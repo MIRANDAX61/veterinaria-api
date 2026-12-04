@@ -13,23 +13,39 @@ datasource db {
 }
 
 
+model Usuario {
+  id         Int      @id @default(autoincrement())
+  nombre     String
+  correo     String   @unique
+  password   String
+  role       Rol      @default(VETERINARIO)
+  created_at DateTime @default(now())
+
+  @@map("usuarios")
+}
+
 model Propietario {
-  id  Int   @id @default(autoincrement())
-  nombre String
+  id       Int       @id @default(autoincrement())
+  nombre   String
   telefono String?
-  correo  String? @unique
+  correo   String?   @unique
+  mascotas Mascota[]
+
   @@map("propietarios")
 }
 
 model Mascota {
-  id Int @id @default(autoincrement())
-  nombre String
-  fecha_nacimiento DateTime @db.Date
-  sexo Sexo 
-  raza String
-  obs_importantes String
-  receta Receta[]
+  id                Int                @id @default(autoincrement())
+  nombre            String
+  fecha_nacimiento  DateTime           @db.Date
+  sexo              Sexo
+  raza              String
+  obs_importantes   String
+  propietario_id    Int?
+  propietario       Propietario?       @relation(fields: [propietario_id], references: [id])
+  receta            Receta[]
   historial_visitas Historial_visitas?
+
   @@map("mascotas")
 }
 
@@ -97,4 +113,9 @@ model Historial_visitas {
 enum Sexo {
   MACHO
   HEMBRA
+}
+
+enum Rol {
+  ADMIN
+  VETERINARIO
 }

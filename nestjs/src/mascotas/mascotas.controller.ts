@@ -29,7 +29,7 @@ import { UpdateMascotaDto } from './dto/update-mascota.dto.js';
 @ApiResponse({ status: 401, description: 'No autorizado (token inválido o ausente)' })
 @ApiResponse({ status: 403, description: 'Prohibido (rol sin permisos)' })
 @UseGuards(JwtAuthGuard, RolesGuard)
-@Roles('ADMIN', 'RECEPCIONISTA', 'VETERINARIO')
+@Roles('ADMIN', 'VETERINARIO')
 @Controller('mascotas')
 export class MascotasController {
   constructor(private readonly mascotasService: MascotasService) {}

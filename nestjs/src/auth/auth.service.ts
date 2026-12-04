@@ -20,7 +20,7 @@ export class AuthService {
         nombre: data.nombre,
         correo: data.correo,
         password: passwordHash,
-        role: data.role ?? 'RECEPCIONISTA',
+        role: data.role ?? 'VETERINARIO',
       },
       select: { id: true, nombre: true, correo: true, role: true },
     });

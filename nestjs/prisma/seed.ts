@@ -12,19 +12,13 @@ const prisma = new PrismaClient({ adapter });
 async function main() {
   const passwordHash = await bcrypt.hash('123456', 10);
 
-  // 1. Usuarios (ADMIN, RECEPCIONISTA, VETERINARIO)
+  // 1. Usuarios (ADMIN, VETERINARIO)
   const usuarios = [
     {
       nombre: 'Administrador General',
       correo: 'admin@veterinaria.com',
       password: passwordHash,
       role: 'ADMIN' as const,
-    },
-    {
-      nombre: 'Laura Recepción',
-      correo: 'recepcion@veterinaria.com',
-      password: passwordHash,
-      role: 'RECEPCIONISTA' as const,
     },
     {
       nombre: 'Dr. Carlos Mendoza',

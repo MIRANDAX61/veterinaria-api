@@ -24,10 +24,10 @@ export class RegisterDto {
   password: string;
 
   @ApiPropertyOptional({
-    enum: ['ADMIN', 'RECEPCIONISTA', 'VETERINARIO'],
-    default: 'RECEPCIONISTA',
+    enum: ['ADMIN', 'VETERINARIO'],
+    default: 'VETERINARIO',
   })
   @IsOptional()
-  @IsIn(['ADMIN', 'RECEPCIONISTA', 'VETERINARIO'])
-  role?: 'ADMIN' | 'RECEPCIONISTA' | 'VETERINARIO';
+  @IsIn(['ADMIN', 'VETERINARIO'])
+  role?: 'ADMIN' | 'VETERINARIO';
 }

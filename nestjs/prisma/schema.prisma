@@ -18,7 +18,7 @@ model Usuario {
   nombre     String
   correo     String   @unique
   password   String
-  role       Rol      @default(RECEPCIONISTA)
+  role       Rol      @default(VETERINARIO)
   created_at DateTime @default(now())
 
   @@map("usuarios")
@@ -117,6 +117,5 @@ enum Sexo {
 
 enum Rol {
   ADMIN
-  RECEPCIONISTA
   VETERINARIO
 }

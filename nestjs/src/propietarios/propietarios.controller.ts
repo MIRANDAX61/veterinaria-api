@@ -27,7 +27,7 @@ import { UpdatePropietarioDto } from './dto/update-propietario.dto.js';
 @ApiResponse({ status: 401, description: 'No autorizado (token inválido o ausente)' })
 @ApiResponse({ status: 403, description: 'Prohibido (rol sin permisos)' })
 @UseGuards(JwtAuthGuard, RolesGuard)
-@Roles('ADMIN', 'RECEPCIONISTA')
+@Roles('ADMIN', 'VETERINARIO')
 @Controller('propietarios')
 export class PropietariosController {
   constructor(private readonly propietariosService: PropietariosService) {}

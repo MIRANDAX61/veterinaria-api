@@ -1,5 +1,13 @@
-import { ApiProperty } from '@nestjs/swagger';
-import { IsDateString, IsIn, IsString, Length } from 'class-validator';
+import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
+import {
+  IsDateString,
+  IsIn,
+  IsInt,
+  IsOptional,
+  IsPositive,
+  IsString,
+  Length,
+} from 'class-validator';
 
 export class CreateMascotaDto {
   @ApiProperty({ example: 'Firulais', minLength: 2, maxLength: 80 })
@@ -24,4 +32,10 @@ export class CreateMascotaDto {
   @IsString()
   @Length(2, 255)
   obs_importantes: string;
+
+  @ApiPropertyOptional({ example: 1, description: 'ID del propietario asociado' })
+  @IsOptional()
+  @IsInt()
+  @IsPositive()
+  propietario_id?: number;
 }

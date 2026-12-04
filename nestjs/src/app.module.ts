@@ -7,6 +7,7 @@ import { PrismaModule } from './prisma/prisma.module.js';
 import { MedicamentosModule } from './medicamentos/medicamentos.module.js';
 import { RecetasModule } from './recetas/recetas.module.js';
 import { PropietariosModule } from './propietarios/propietarios.module.js';
+import { AuthModule } from './auth/auth.module.js';
 import { MascotasModule } from './mascotas/mascotas.module.js';
 
 export const { ObserveModule, ObserveInstrument } = createObserveModule();
@@ -25,6 +26,7 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
     PrismaModule,
     MedicamentosModule,
     RecetasModule,
+    AuthModule,
     PropietariosModule,
     MascotasModule, 
   ],

@@ -7,9 +7,9 @@ import {
   createReceta,
   updateReceta,
   deleteReceta,
-} from "../controllers/receta.controller";
+} from "../controllers/receta.controller.js";
 
-import { validateCreateReceta, validateUpdateReceta } from "../middlewares/validate-receta";
+import { validateCreateReceta, validateUpdateReceta } from "../middlewares/validate-receta.js";
 
 const router: Router = Router();
 

@@ -1,5 +1,5 @@
 import type { Request, Response, NextFunction } from "express";
-import { prisma } from "../services/prisma";
+import { prisma } from "../services/prisma.js";
 
 class HistorialVisitasController {
   async crear(req: Request, res: Response, next: NextFunction) {

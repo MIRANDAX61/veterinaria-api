@@ -2,7 +2,7 @@ import { Router } from "express";
 import {
   getAllPropietarios,
   createPropietario,
-} from "../controllers/propietario.controllers";
+} from "../controllers/propietario.controllers.js";
 
 const router: Router = Router();
 

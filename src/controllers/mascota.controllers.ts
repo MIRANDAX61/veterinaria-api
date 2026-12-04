@@ -1,5 +1,5 @@
 import type { Request, Response } from "express";
-import { MascotaModel } from "../models/mascota.models";
+import { MascotaModel } from "../models/mascota.models.js";
 
 export const getAllMascotas = async (req: Request, res: Response) => {
     try {

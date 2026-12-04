@@ -2,7 +2,7 @@ import { z } from "zod";
 import type { Request, Response, NextFunction } from "express";
 
 // Validación de fecha en formato YYYY-MM-DD
-const fechaVencimientoSchema = z.string().refine((value) => {
+const fechaVencimientoSchema = z.string().refine((value:string) => {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) {
     return false;
   }
@@ -32,7 +32,7 @@ const createMedicamentoSchema = z.object({
 const updateMedicamentoSchema = createMedicamentoSchema
   .partial()
   .refine(
-    (datos) => Object.keys(datos).length > 0,
+    (datos: Partial<z.infer<typeof createMedicamentoSchema>>) => Object.keys(datos).length > 0,
     {
       message: "Debes enviar al menos un campo para actualizar",
     }

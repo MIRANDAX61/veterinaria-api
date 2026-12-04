@@ -17,7 +17,7 @@ const updateRecetaSchema = z.object({
     mascota_id: z.number().int().positive().optional(),
     medicamentos: z.array(medicamentoRecetaSchema).optional()
 }).refine(
-    (datos) =>
+    (datos: { mascota_id?: number; medicamentos?: unknown[] }) =>
         datos.mascota_id !== undefined ||
         datos.medicamentos !== undefined,
     {

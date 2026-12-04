@@ -1,6 +1,6 @@
 import { Router } from 'express';
 import type { IRouter } from 'express';
-import controller from '../controllers/historialVisitasController';
+import controller from '../controllers/historialVisitasController.js';
 
 const router: IRouter = Router();
 

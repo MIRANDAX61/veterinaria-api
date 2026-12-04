@@ -1,5 +1,5 @@
-import { prisma } from "../services/prisma";
-import type { Veterinario, Prisma } from "../../generated/prisma/client";
+import { prisma } from "../services/prisma.js";
+import type { Veterinario, Prisma } from "../generated/prisma/client.js";
 
 
 export const getVeterinarios = async (): Promise<Veterinario[]> => {

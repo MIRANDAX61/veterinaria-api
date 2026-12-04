@@ -1,7 +1,7 @@
 
 import type { Request, Response } from "express";
-import { MedicamentoModel } from "../models/medicamento.models";
-import { Prisma } from "../../generated/prisma/client";
+import { MedicamentoModel } from "../models/medicamento.models.js";
+import { Prisma } from "../generated/prisma/client.js";
 
 // GET: Obtener todos los medicamentos
 export async function getMedicamentos(req: Request, res: Response) {
@@ -135,7 +135,7 @@ export async function updateMedicamento(req: Request, res: Response) {
   console.error(error);
 
   if (error instanceof Prisma.PrismaClientKnownRequestError) {
-    if (error.code === "P2025") {
+     (error.code === "P2025"); {
       res.status(404).json({
         error: "Medicamento no encontrado",
       });
@@ -170,14 +170,14 @@ export async function deleteMedicamento(req: Request, res: Response) {
     console.error(error);
 
     if (error instanceof Prisma.PrismaClientKnownRequestError) {
-      if (error.code === "P2025") {
+       if(error.code === "P2025") {
         res.status(404).json({
           error: "Medicamento no encontrado",
         });
         return;
       }
 
-      if (error.code === "P2003") {
+       if (error.code === "P2003") {
         res.status(409).json({
           error: "No se puede eliminar el medicamento porque está relacionado con una receta",
         });

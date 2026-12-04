@@ -1,17 +1,20 @@
-import { Optional } from "@nestjs/common";
-import { IsEmail, IsNotEmpty, IsString } from "class-validator";
+import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
+import { IsEmail, IsNotEmpty, IsOptional, IsString } from 'class-validator';
 
 export class CreatePropietarioDto {
-    @IsString()
-    @IsNotEmpty()
-    nombre: string;
+  @ApiProperty({ example: 'Juan Pérez', description: 'Nombre completo del propietario' })
+  @IsString()
+  @IsNotEmpty()
+  nombre: string;
 
-    @IsString()
-    @IsNotEmpty()
-    @Optional()
-    telefono: string;
+  @ApiPropertyOptional({ example: '987654321', description: 'Teléfono de contacto' })
+  @IsOptional()
+  @IsString()
+  @IsNotEmpty()
+  telefono?: string;
 
-    @IsEmail()
-    @Optional()
-    correo: string;
+  @ApiPropertyOptional({ example: 'juan.perez@correo.com', description: 'Correo electrónico único' })
+  @IsOptional()
+  @IsEmail()
+  correo?: string;
 }

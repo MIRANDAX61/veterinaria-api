@@ -17,8 +17,9 @@ export class MascotasService {
     });
   }
 
-  findAll() {
+  findAll(propietarioId?: number) {
     return this.prisma.mascota.findMany({
+      where: propietarioId ? { propietario_id: propietarioId } : undefined,
       orderBy: { id: 'asc' },
       include: { propietario: true },
     });

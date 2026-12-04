@@ -31,6 +31,11 @@ export class PropietariosService {
     return propietario;
   }
 
+  async findMascotas(id: number) {
+    const propietario = await this.findOne(id);
+    return propietario.mascotas;
+  }
+
   update(id: number, updatePropietarioDto: UpdatePropietarioDto) {
     return this.prisma.propietario.update({
       where: { id },

@@ -32,7 +32,7 @@ import { UpdateMascotaDto } from './dto/update-mascota.dto.js';
 @Roles('ADMIN', 'VETERINARIO')
 @Controller('mascotas')
 export class MascotasController {
-  constructor(private readonly mascotasService: MascotasService) {}
+  constructor(private readonly mascotasService: MascotasService) { }
 
   @ApiOperation({ summary: 'Crea una nueva mascota' })
   @ApiResponse({ status: 201, description: 'Mascota creada correctamente' })

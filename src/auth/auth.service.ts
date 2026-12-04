@@ -1,10 +1,8 @@
 import { Injectable, UnauthorizedException } from '@nestjs/common'
 import bcrypt from 'bcryptjs'
 import  jwt from 'jsonwebtoken'
-import { PrismaService } from '../prisma/prisma.service.js'
 import { RegisterDto } from './dto/register.dto.js'
 import { LoginDto } from './dto/login.dto.js'
-import { Role } from '../../generated/prisma/enums.js'
 import { VeterinarioService } from '../veterinario/veterinario.service.js'
 
 

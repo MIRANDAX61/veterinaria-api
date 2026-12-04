@@ -1,6 +1,6 @@
 import { Router, type Router as ExpressRouter} from "express";
-import { Veterinarios, VeterinariosId, createVeterinario, deleteVeterinarios, updateVeterinarios } from "../controllers/VeterinarioController";
-import { validateVeterinario, validateVeterinarioUpdate } from "../middlewares/veterinario.middleware";
+import { Veterinarios, VeterinariosId, createVeterinario, deleteVeterinarios, updateVeterinarios } from "../controllers/VeterinarioController.js";
+import { validateVeterinario, validateVeterinarioUpdate } from "../middlewares/veterinario.middleware.js";
 
 
 

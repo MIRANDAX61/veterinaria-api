@@ -28,12 +28,10 @@ export type AggregateVeterinario = {
 
 export type VeterinarioAvgAggregateOutputType = {
   id: number | null
-  userId: number | null
 }
 
 export type VeterinarioSumAggregateOutputType = {
   id: number | null
-  userId: number | null
 }
 
 export type VeterinarioMinAggregateOutputType = {
@@ -42,8 +40,7 @@ export type VeterinarioMinAggregateOutputType = {
   telefono: string | null
   correo: string | null
   password: string | null
-  role: string | null
-  userId: number | null
+  role: $Enums.Role | null
 }
 
 export type VeterinarioMaxAggregateOutputType = {
@@ -52,8 +49,7 @@ export type VeterinarioMaxAggregateOutputType = {
   telefono: string | null
   correo: string | null
   password: string | null
-  role: string | null
-  userId: number | null
+  role: $Enums.Role | null
 }
 
 export type VeterinarioCountAggregateOutputType = {
@@ -63,19 +59,16 @@ export type VeterinarioCountAggregateOutputType = {
   correo: number
   password: number
   role: number
-  userId: number
   _all: number
 }
 
 
 export type VeterinarioAvgAggregateInputType = {
   id?: true
-  userId?: true
 }
 
 export type VeterinarioSumAggregateInputType = {
   id?: true
-  userId?: true
 }
 
 export type VeterinarioMinAggregateInputType = {
@@ -85,7 +78,6 @@ export type VeterinarioMinAggregateInputType = {
   correo?: true
   password?: true
   role?: true
-  userId?: true
 }
 
 export type VeterinarioMaxAggregateInputType = {
@@ -95,7 +87,6 @@ export type VeterinarioMaxAggregateInputType = {
   correo?: true
   password?: true
   role?: true
-  userId?: true
 }
 
 export type VeterinarioCountAggregateInputType = {
@@ -105,7 +96,6 @@ export type VeterinarioCountAggregateInputType = {
   correo?: true
   password?: true
   role?: true
-  userId?: true
   _all?: true
 }
 
@@ -201,8 +191,7 @@ export type VeterinarioGroupByOutputType = {
   telefono: string
   correo: string
   password: string
-  role: string
-  userId: number
+  role: $Enums.Role
   _count: VeterinarioCountAggregateOutputType | null
   _avg: VeterinarioAvgAggregateOutputType | null
   _sum: VeterinarioSumAggregateOutputType | null
@@ -234,9 +223,7 @@ export type VeterinarioWhereInput = {
   telefono?: Prisma.StringFilter<"Veterinario"> | string
   correo?: Prisma.StringFilter<"Veterinario"> | string
   password?: Prisma.StringFilter<"Veterinario"> | string
-  role?: Prisma.StringFilter<"Veterinario"> | string
-  userId?: Prisma.IntFilter<"Veterinario"> | number
-  user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
+  role?: Prisma.EnumRoleFilter<"Veterinario"> | $Enums.Role
   historial_visitas?: Prisma.Historial_visitasListRelationFilter
 }
 
@@ -247,25 +234,21 @@ export type VeterinarioOrderByWithRelationInput = {
   correo?: Prisma.SortOrder
   password?: Prisma.SortOrder
   role?: Prisma.SortOrder
-  userId?: Prisma.SortOrder
-  user?: Prisma.UserOrderByWithRelationInput
   historial_visitas?: Prisma.Historial_visitasOrderByRelationAggregateInput
 }
 
 export type VeterinarioWhereUniqueInput = Prisma.AtLeast<{
   id?: number
   correo?: string
-  userId?: number
   AND?: Prisma.VeterinarioWhereInput | Prisma.VeterinarioWhereInput[]
   OR?: Prisma.VeterinarioWhereInput[]
   NOT?: Prisma.VeterinarioWhereInput | Prisma.VeterinarioWhereInput[]
   nombre?: Prisma.StringFilter<"Veterinario"> | string
   telefono?: Prisma.StringFilter<"Veterinario"> | string
   password?: Prisma.StringFilter<"Veterinario"> | string
-  role?: Prisma.StringFilter<"Veterinario"> | string
-  user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
+  role?: Prisma.EnumRoleFilter<"Veterinario"> | $Enums.Role
   historial_visitas?: Prisma.Historial_visitasListRelationFilter
-}, "id" | "correo" | "userId">
+}, "id" | "correo">
 
 export type VeterinarioOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
@@ -274,7 +257,6 @@ export type VeterinarioOrderByWithAggregationInput = {
   correo?: Prisma.SortOrder
   password?: Prisma.SortOrder
   role?: Prisma.SortOrder
-  userId?: Prisma.SortOrder
   _count?: Prisma.VeterinarioCountOrderByAggregateInput
   _avg?: Prisma.VeterinarioAvgOrderByAggregateInput
   _max?: Prisma.VeterinarioMaxOrderByAggregateInput
@@ -291,8 +273,7 @@ export type VeterinarioScalarWhereWithAggregatesInput = {
   telefono?: Prisma.StringWithAggregatesFilter<"Veterinario"> | string
   correo?: Prisma.StringWithAggregatesFilter<"Veterinario"> | string
   password?: Prisma.StringWithAggregatesFilter<"Veterinario"> | string
-  role?: Prisma.StringWithAggregatesFilter<"Veterinario"> | string
-  userId?: Prisma.IntWithAggregatesFilter<"Veterinario"> | number
+  role?: Prisma.EnumRoleWithAggregatesFilter<"Veterinario"> | $Enums.Role
 }
 
 export type VeterinarioCreateInput = {
@@ -300,8 +281,7 @@ export type VeterinarioCreateInput = {
   telefono: string
   correo: string
   password: string
-  role: string
-  user: Prisma.UserCreateNestedOneWithoutVeterinarioInput
+  role?: $Enums.Role
   historial_visitas?: Prisma.Historial_visitasCreateNestedManyWithoutVeterinarioInput
 }
 
@@ -311,8 +291,7 @@ export type VeterinarioUncheckedCreateInput = {
   telefono: string
   correo: string
   password: string
-  role: string
-  userId: number
+  role?: $Enums.Role
   historial_visitas?: Prisma.Historial_visitasUncheckedCreateNestedManyWithoutVeterinarioInput
 }
 
@@ -321,8 +300,7 @@ export type VeterinarioUpdateInput = {
   telefono?: Prisma.StringFieldUpdateOperationsInput | string
   correo?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.StringFieldUpdateOperationsInput | string
-  role?: Prisma.StringFieldUpdateOperationsInput | string
-  user?: Prisma.UserUpdateOneRequiredWithoutVeterinarioNestedInput
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   historial_visitas?: Prisma.Historial_visitasUpdateManyWithoutVeterinarioNestedInput
 }
 
@@ -332,8 +310,7 @@ export type VeterinarioUncheckedUpdateInput = {
   telefono?: Prisma.StringFieldUpdateOperationsInput | string
   correo?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.StringFieldUpdateOperationsInput | string
-  role?: Prisma.StringFieldUpdateOperationsInput | string
-  userId?: Prisma.IntFieldUpdateOperationsInput | number
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   historial_visitas?: Prisma.Historial_visitasUncheckedUpdateManyWithoutVeterinarioNestedInput
 }
 
@@ -343,8 +320,7 @@ export type VeterinarioCreateManyInput = {
   telefono: string
   correo: string
   password: string
-  role: string
-  userId: number
+  role?: $Enums.Role
 }
 
 export type VeterinarioUpdateManyMutationInput = {
@@ -352,7 +328,7 @@ export type VeterinarioUpdateManyMutationInput = {
   telefono?: Prisma.StringFieldUpdateOperationsInput | string
   correo?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.StringFieldUpdateOperationsInput | string
-  role?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
 }
 
 export type VeterinarioUncheckedUpdateManyInput = {
@@ -361,13 +337,7 @@ export type VeterinarioUncheckedUpdateManyInput = {
   telefono?: Prisma.StringFieldUpdateOperationsInput | string
   correo?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.StringFieldUpdateOperationsInput | string
-  role?: Prisma.StringFieldUpdateOperationsInput | string
-  userId?: Prisma.IntFieldUpdateOperationsInput | number
-}
-
-export type VeterinarioNullableScalarRelationFilter = {
-  is?: Prisma.VeterinarioWhereInput | null
-  isNot?: Prisma.VeterinarioWhereInput | null
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
 }
 
 export type VeterinarioCountOrderByAggregateInput = {
@@ -377,12 +347,10 @@ export type VeterinarioCountOrderByAggregateInput = {
   correo?: Prisma.SortOrder
   password?: Prisma.SortOrder
   role?: Prisma.SortOrder
-  userId?: Prisma.SortOrder
 }
 
 export type VeterinarioAvgOrderByAggregateInput = {
   id?: Prisma.SortOrder
-  userId?: Prisma.SortOrder
 }
 
 export type VeterinarioMaxOrderByAggregateInput = {
@@ -392,7 +360,6 @@ export type VeterinarioMaxOrderByAggregateInput = {
   correo?: Prisma.SortOrder
   password?: Prisma.SortOrder
   role?: Prisma.SortOrder
-  userId?: Prisma.SortOrder
 }
 
 export type VeterinarioMinOrderByAggregateInput = {
@@ -402,12 +369,10 @@ export type VeterinarioMinOrderByAggregateInput = {
   correo?: Prisma.SortOrder
   password?: Prisma.SortOrder
   role?: Prisma.SortOrder
-  userId?: Prisma.SortOrder
 }
 
 export type VeterinarioSumOrderByAggregateInput = {
   id?: Prisma.SortOrder
-  userId?: Prisma.SortOrder
 }
 
 export type VeterinarioScalarRelationFilter = {
@@ -415,36 +380,8 @@ export type VeterinarioScalarRelationFilter = {
   isNot?: Prisma.VeterinarioWhereInput
 }
 
-export type VeterinarioCreateNestedOneWithoutUserInput = {
-  create?: Prisma.XOR<Prisma.VeterinarioCreateWithoutUserInput, Prisma.VeterinarioUncheckedCreateWithoutUserInput>
-  connectOrCreate?: Prisma.VeterinarioCreateOrConnectWithoutUserInput
-  connect?: Prisma.VeterinarioWhereUniqueInput
-}
-
-export type VeterinarioUncheckedCreateNestedOneWithoutUserInput = {
-  create?: Prisma.XOR<Prisma.VeterinarioCreateWithoutUserInput, Prisma.VeterinarioUncheckedCreateWithoutUserInput>
-  connectOrCreate?: Prisma.VeterinarioCreateOrConnectWithoutUserInput
-  connect?: Prisma.VeterinarioWhereUniqueInput
-}
-
-export type VeterinarioUpdateOneWithoutUserNestedInput = {
-  create?: Prisma.XOR<Prisma.VeterinarioCreateWithoutUserInput, Prisma.VeterinarioUncheckedCreateWithoutUserInput>
-  connectOrCreate?: Prisma.VeterinarioCreateOrConnectWithoutUserInput
-  upsert?: Prisma.VeterinarioUpsertWithoutUserInput
-  disconnect?: Prisma.VeterinarioWhereInput | boolean
-  delete?: Prisma.VeterinarioWhereInput | boolean
-  connect?: Prisma.VeterinarioWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.VeterinarioUpdateToOneWithWhereWithoutUserInput, Prisma.VeterinarioUpdateWithoutUserInput>, Prisma.VeterinarioUncheckedUpdateWithoutUserInput>
-}
-
-export type VeterinarioUncheckedUpdateOneWithoutUserNestedInput = {
-  create?: Prisma.XOR<Prisma.VeterinarioCreateWithoutUserInput, Prisma.VeterinarioUncheckedCreateWithoutUserInput>
-  connectOrCreate?: Prisma.VeterinarioCreateOrConnectWithoutUserInput
-  upsert?: Prisma.VeterinarioUpsertWithoutUserInput
-  disconnect?: Prisma.VeterinarioWhereInput | boolean
-  delete?: Prisma.VeterinarioWhereInput | boolean
-  connect?: Prisma.VeterinarioWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.VeterinarioUpdateToOneWithWhereWithoutUserInput, Prisma.VeterinarioUpdateWithoutUserInput>, Prisma.VeterinarioUncheckedUpdateWithoutUserInput>
+export type EnumRoleFieldUpdateOperationsInput = {
+  set?: $Enums.Role
 }
 
 export type VeterinarioCreateNestedOneWithoutHistorial_visitasInput = {
@@ -461,67 +398,12 @@ export type VeterinarioUpdateOneRequiredWithoutHistorial_visitasNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.VeterinarioUpdateToOneWithWhereWithoutHistorial_visitasInput, Prisma.VeterinarioUpdateWithoutHistorial_visitasInput>, Prisma.VeterinarioUncheckedUpdateWithoutHistorial_visitasInput>
 }
 
-export type VeterinarioCreateWithoutUserInput = {
-  nombre: string
-  telefono: string
-  correo: string
-  password: string
-  role: string
-  historial_visitas?: Prisma.Historial_visitasCreateNestedManyWithoutVeterinarioInput
-}
-
-export type VeterinarioUncheckedCreateWithoutUserInput = {
-  id?: number
-  nombre: string
-  telefono: string
-  correo: string
-  password: string
-  role: string
-  historial_visitas?: Prisma.Historial_visitasUncheckedCreateNestedManyWithoutVeterinarioInput
-}
-
-export type VeterinarioCreateOrConnectWithoutUserInput = {
-  where: Prisma.VeterinarioWhereUniqueInput
-  create: Prisma.XOR<Prisma.VeterinarioCreateWithoutUserInput, Prisma.VeterinarioUncheckedCreateWithoutUserInput>
-}
-
-export type VeterinarioUpsertWithoutUserInput = {
-  update: Prisma.XOR<Prisma.VeterinarioUpdateWithoutUserInput, Prisma.VeterinarioUncheckedUpdateWithoutUserInput>
-  create: Prisma.XOR<Prisma.VeterinarioCreateWithoutUserInput, Prisma.VeterinarioUncheckedCreateWithoutUserInput>
-  where?: Prisma.VeterinarioWhereInput
-}
-
-export type VeterinarioUpdateToOneWithWhereWithoutUserInput = {
-  where?: Prisma.VeterinarioWhereInput
-  data: Prisma.XOR<Prisma.VeterinarioUpdateWithoutUserInput, Prisma.VeterinarioUncheckedUpdateWithoutUserInput>
-}
-
-export type VeterinarioUpdateWithoutUserInput = {
-  nombre?: Prisma.StringFieldUpdateOperationsInput | string
-  telefono?: Prisma.StringFieldUpdateOperationsInput | string
-  correo?: Prisma.StringFieldUpdateOperationsInput | string
-  password?: Prisma.StringFieldUpdateOperationsInput | string
-  role?: Prisma.StringFieldUpdateOperationsInput | string
-  historial_visitas?: Prisma.Historial_visitasUpdateManyWithoutVeterinarioNestedInput
-}
-
-export type VeterinarioUncheckedUpdateWithoutUserInput = {
-  id?: Prisma.IntFieldUpdateOperationsInput | number
-  nombre?: Prisma.StringFieldUpdateOperationsInput | string
-  telefono?: Prisma.StringFieldUpdateOperationsInput | string
-  correo?: Prisma.StringFieldUpdateOperationsInput | string
-  password?: Prisma.StringFieldUpdateOperationsInput | string
-  role?: Prisma.StringFieldUpdateOperationsInput | string
-  historial_visitas?: Prisma.Historial_visitasUncheckedUpdateManyWithoutVeterinarioNestedInput
-}
-
 export type VeterinarioCreateWithoutHistorial_visitasInput = {
   nombre: string
   telefono: string
   correo: string
   password: string
-  role: string
-  user: Prisma.UserCreateNestedOneWithoutVeterinarioInput
+  role?: $Enums.Role
 }
 
 export type VeterinarioUncheckedCreateWithoutHistorial_visitasInput = {
@@ -530,8 +412,7 @@ export type VeterinarioUncheckedCreateWithoutHistorial_visitasInput = {
   telefono: string
   correo: string
   password: string
-  role: string
-  userId: number
+  role?: $Enums.Role
 }
 
 export type VeterinarioCreateOrConnectWithoutHistorial_visitasInput = {
@@ -555,8 +436,7 @@ export type VeterinarioUpdateWithoutHistorial_visitasInput = {
   telefono?: Prisma.StringFieldUpdateOperationsInput | string
   correo?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.StringFieldUpdateOperationsInput | string
-  role?: Prisma.StringFieldUpdateOperationsInput | string
-  user?: Prisma.UserUpdateOneRequiredWithoutVeterinarioNestedInput
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
 }
 
 export type VeterinarioUncheckedUpdateWithoutHistorial_visitasInput = {
@@ -565,8 +445,7 @@ export type VeterinarioUncheckedUpdateWithoutHistorial_visitasInput = {
   telefono?: Prisma.StringFieldUpdateOperationsInput | string
   correo?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.StringFieldUpdateOperationsInput | string
-  role?: Prisma.StringFieldUpdateOperationsInput | string
-  userId?: Prisma.IntFieldUpdateOperationsInput | number
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
 }
 
 
@@ -607,8 +486,6 @@ export type VeterinarioSelect<ExtArgs extends runtime.Types.Extensions.InternalA
   correo?: boolean
   password?: boolean
   role?: boolean
-  userId?: boolean
-  user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   historial_visitas?: boolean | Prisma.Veterinario$historial_visitasArgs<ExtArgs>
   _count?: boolean | Prisma.VeterinarioCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["veterinario"]>
@@ -620,8 +497,6 @@ export type VeterinarioSelectCreateManyAndReturn<ExtArgs extends runtime.Types.E
   correo?: boolean
   password?: boolean
   role?: boolean
-  userId?: boolean
-  user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["veterinario"]>
 
 export type VeterinarioSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -631,8 +506,6 @@ export type VeterinarioSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.E
   correo?: boolean
   password?: boolean
   role?: boolean
-  userId?: boolean
-  user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["veterinario"]>
 
 export type VeterinarioSelectScalar = {
@@ -642,26 +515,19 @@ export type VeterinarioSelectScalar = {
   correo?: boolean
   password?: boolean
   role?: boolean
-  userId?: boolean
 }
 
-export type VeterinarioOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "nombre" | "telefono" | "correo" | "password" | "role" | "userId", ExtArgs["result"]["veterinario"]>
+export type VeterinarioOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "nombre" | "telefono" | "correo" | "password" | "role", ExtArgs["result"]["veterinario"]>
 export type VeterinarioInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   historial_visitas?: boolean | Prisma.Veterinario$historial_visitasArgs<ExtArgs>
   _count?: boolean | Prisma.VeterinarioCountOutputTypeDefaultArgs<ExtArgs>
 }
-export type VeterinarioIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
-}
-export type VeterinarioIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
-}
+export type VeterinarioIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
+export type VeterinarioIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
 
 export type $VeterinarioPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Veterinario"
   objects: {
-    user: Prisma.$UserPayload<ExtArgs>
     historial_visitas: Prisma.$Historial_visitasPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
@@ -670,8 +536,7 @@ export type $VeterinarioPayload<ExtArgs extends runtime.Types.Extensions.Interna
     telefono: string
     correo: string
     password: string
-    role: string
-    userId: number
+    role: $Enums.Role
   }, ExtArgs["result"]["veterinario"]>
   composites: {}
 }
@@ -1066,7 +931,6 @@ readonly fields: VeterinarioFieldRefs;
  */
 export interface Prisma__VeterinarioClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
-  user<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   historial_visitas<T extends Prisma.Veterinario$historial_visitasArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Veterinario$historial_visitasArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$Historial_visitasPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -1102,8 +966,7 @@ export interface VeterinarioFieldRefs {
   readonly telefono: Prisma.FieldRef<"Veterinario", 'String'>
   readonly correo: Prisma.FieldRef<"Veterinario", 'String'>
   readonly password: Prisma.FieldRef<"Veterinario", 'String'>
-  readonly role: Prisma.FieldRef<"Veterinario", 'String'>
-  readonly userId: Prisma.FieldRef<"Veterinario", 'Int'>
+  readonly role: Prisma.FieldRef<"Veterinario", 'Role'>
 }
     
 
@@ -1358,10 +1221,6 @@ export type VeterinarioCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Ext
    */
   data: Prisma.VeterinarioCreateManyInput | Prisma.VeterinarioCreateManyInput[]
   skipDuplicates?: boolean
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.VeterinarioIncludeCreateManyAndReturn<ExtArgs> | null
 }
 
 /**
@@ -1432,10 +1291,6 @@ export type VeterinarioUpdateManyAndReturnArgs<ExtArgs extends runtime.Types.Ext
    * Limit how many Veterinarios to update.
    */
   limit?: number
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.VeterinarioIncludeUpdateManyAndReturn<ExtArgs> | null
 }
 
 /**

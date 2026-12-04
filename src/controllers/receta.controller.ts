@@ -1,10 +1,10 @@
 import type { Request, Response } from "express";
-import { RecetaModel } from "../models/receta.models";
-import { Prisma } from "../../generated/prisma/client";
+import { RecetaModel } from "../models/receta.models.js";
+import { Prisma } from "../generated/prisma/client.js";
 import type {
   CreateRecetaInput,
   UpdateRecetaInput,
-} from "../middlewares/validate-receta";
+} from "../middlewares/validate-receta.js";
 
 // GET: Obtener todas las recetas
 export async function getRecetas(req: Request, res: Response) {

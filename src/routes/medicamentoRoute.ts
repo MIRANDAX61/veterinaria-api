@@ -7,12 +7,12 @@ import {
   createMedicamento,
   updateMedicamento,
   deleteMedicamento,
-} from "../controllers/medicamentos.controller";
+} from "../controllers/medicamentos.controller.js";
 
 import {
   validateCreateMedicamento,
   validateUpdateMedicamento,
-} from "../middlewares/validate-medicamento";
+} from "../middlewares/validate-medicamento.js";
 
 const router: Router = Router();
 

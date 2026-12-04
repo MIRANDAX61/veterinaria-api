@@ -1,4 +1,6 @@
-import { prisma } from "../services/prisma";
+import { prisma } from "../services/prisma.js";
+import { Prisma } from "../generated/prisma/client.js";
+
 
 type MedicamentoRecetaInput = {
     medicamento_id: number;
@@ -56,7 +58,7 @@ export const RecetaModel = {
             },
             include: {
                 mascota: true,
-                medicamentos: {
+                medicamento: {
                     include: {
                         medicamento: true
                     }

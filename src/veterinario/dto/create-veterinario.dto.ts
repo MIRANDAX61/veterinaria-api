@@ -1,6 +1,6 @@
 import { ApiProperty, ApiPropertyOptional} from '@nestjs/swagger';
 import { IsEmail, IsNotEmpty, IsString, MinLength,IsOptional, IsEnum} from 'class-validator';
-import { Role } from '../../../generated/prisma/enums.js';
+import { Role } from '../../generated/prisma/enums.js';
 
 export class CreateVeterinarioDto {
   @ApiProperty({ example: 'Maria' })

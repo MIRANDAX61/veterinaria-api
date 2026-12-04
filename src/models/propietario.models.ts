@@ -1,4 +1,4 @@
-import { prisma } from "../services/prisma";
+import { prisma } from "../services/prisma.js";
 export const PropietarioModel = {
     async getAll() {
         return await prisma.propietario.findMany({

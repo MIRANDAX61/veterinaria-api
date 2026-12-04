@@ -1,5 +1,5 @@
 import { type Request, type Response } from "express";
-import { PropietarioModel } from "../models/propietario.models";
+import { PropietarioModel } from "../models/propietario.models.js";
 
 export const getAllPropietarios = async (req: Request, res: Response) => {
     try {

@@ -2,7 +2,7 @@ import { Router } from "express";
 import {
   getAllMascotas,
   createMascota,
-} from "../controllers/mascota.controllers";
+} from "../controllers/mascota.controllers.js";
 
 const router: Router = Router();
 

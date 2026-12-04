@@ -34,7 +34,7 @@ export async function login(req: Request, res: Response) {
     }
 
     const token = jwt.sign(
-      { id: veterinario.id, correo: veterinario.correo, rol: veterinario.rol },
+      { id: veterinario.id, correo: veterinario.correo, rol: veterinario.role },
       process.env.JWT_SECRET as string,
       { expiresIn: "8h" },
     );

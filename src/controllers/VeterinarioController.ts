@@ -1,5 +1,5 @@
 import type {Request,Response} from "express"; 
-import { getVeterinarios, VeterinarioId, createVeterinarios, updateVeterinario, deleteVeterinario} from "../models/VeterinarioModel";
+import { getVeterinarios, VeterinarioId, createVeterinarios, updateVeterinario, deleteVeterinario} from "../models/VeterinarioModel.js";
 
 export async function Veterinarios(req: Request, res: Response){
  try {
@@ -33,12 +33,19 @@ export async function VeterinariosId(req: Request, res: Response){
 }
 
 export async function createVeterinario(req: Request, res: Response) {
-  const { nombre, correo, telefono } = req.body;
+  const { nombre, correo, telefono, password } = req.body;
+  if (!nombre || !correo ||!password){
+     res.status(400).json({
+      error: "Faltan campos obligatorios (nombre, correo o password)",
+    });
+    return;
+  }
   try {
     const newVeterinario = await createVeterinarios({
       nombre,
       correo,
       telefono,
+      password,
     });
     res.status(201).json({
       status: "ok",

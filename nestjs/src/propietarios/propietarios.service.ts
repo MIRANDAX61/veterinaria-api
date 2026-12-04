@@ -1,0 +1,40 @@
+import { Injectable, NotFoundException } from '@nestjs/common';
+import { CreatePropietarioDto } from './dto/create-propietario.dto.js';
+import { UpdatePropietarioDto } from './dto/update-propietario.dto.js';
+import { PrismaService } from '../prisma/prisma.service.js';
+
+
+@Injectable()
+export class PropietariosService {
+  constructor(private readonly prisma: PrismaService) { }
+
+  create(createPropietarioDto: CreatePropietarioDto) {
+    return this.prisma.propietario.create({ data: createPropietarioDto });
+  }
+
+  findAll() {
+    return this.prisma.propietario.findMany({ orderBy: { id: 'asc' } });
+  }
+
+  async findOne(id: number) {
+    const propietario = await this.prisma.propietario.findUnique({
+      where: { id },
+    });
+
+    if (!propietario) {
+      throw new NotFoundException(
+        `Propietario con ID ${id} no encontrado`,
+      );
+    }
+
+    return propietario;
+  }
+
+  update(id: number, updatePropietarioDto: UpdatePropietarioDto) {
+    return this.prisma.propietario.update({ where: { id }, data: updatePropietarioDto, });
+  }
+
+  remove(id: number) {
+    return this.prisma.propietario.delete({ where: { id } });
+  }
+}

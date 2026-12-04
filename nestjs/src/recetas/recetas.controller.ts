@@ -13,8 +13,14 @@ import { ApiTags } from '@nestjs/swagger';
 import { RecetasService } from './recetas.service.js';
 import { CreateRecetaDto } from './dto/create-receta.dto.js';
 import { UpdateRecetaDto } from './dto/update-receta.dto.js';
+import { UseGuards } from '@nestjs/common';
 
-@ApiTags('Recetas')
+import { JwtAuthGuard } from '../auth/guard/jwt-auth.guard.js';
+import { RolesGuard } from '../auth/guard/roles.guard.js';
+import { Roles } from '../auth/decorators/roles.decorator.js';
+
+@UseGuards(JwtAuthGuard, RolesGuard)
+@Roles('ADMIN', 'VETERINARIO')
 @Controller('recetas')
 export class RecetasController {
   constructor(

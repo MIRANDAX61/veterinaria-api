@@ -19,9 +19,15 @@ import {
   ApiOkResponse,
   ApiNotFoundResponse,
 } from '@nestjs/swagger';
+import { UseGuards } from '@nestjs/common';
+
+import { JwtAuthGuard } from '../auth/guard/jwt-auth.guard.js';
+import { RolesGuard } from '../auth/guard/roles.guard.js';
+import { Roles } from '../auth/decorators/roles.decorator.js';
 
 
-@ApiTags('Medicamentos')
+@UseGuards(JwtAuthGuard, RolesGuard)
+@Roles('ADMIN', 'VETERINARIO')
 @Controller('medicamentos')
 export class MedicamentosController {
   constructor(

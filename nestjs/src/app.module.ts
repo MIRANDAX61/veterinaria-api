@@ -5,6 +5,11 @@ import { AppService } from './app.service.js';
 import { PrismaModule } from './prisma/prisma.module.js';
 import { MedicamentosModule } from './medicamentos/medicamentos.module.js';
 import { RecetasModule } from './recetas/recetas.module.js';
+import { PropietariosModule } from './propietarios/propietarios.module.js';
+import { MascotasModule } from './mascotas/mascotas.module.js';
+import { VeterinarioModule } from './veterinario/veterinario.module.js';
+import { AuthModule } from './auth/auth.module.js';
+import { HistorialVisitasModule } from './historial-visitas/historial-visitas.module.js';
 
 export const { ObserveModule, ObserveInstrument } = createObserveModule();
 
@@ -20,7 +25,12 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
     }),
     PrismaModule,
     MedicamentosModule,
-    RecetasModule, 
+    RecetasModule,
+    PropietariosModule,
+    MascotasModule, 
+    VeterinarioModule,
+    AuthModule,
+    HistorialVisitasModule,
   ],
   controllers: [AppController],
   providers: [AppService],

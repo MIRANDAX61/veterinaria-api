@@ -70,7 +70,11 @@ export class MedicamentosService {
   // Actualizar medicamento
   async update(id: number, data: UpdateMedicamentoDto) {
     await this.findOne(id);
-
+    if (Object.keys(data).length === 0) {
+      throw new BadRequestException(
+        'Debes enviar al menos un campo para actualizar',
+      );
+    }
     const { fecha_vencimiento, ...otrosDatos } = data;
 
     return this.prisma.medicamento.update({

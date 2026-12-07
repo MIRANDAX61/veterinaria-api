@@ -30,13 +30,19 @@ async function bootstrap() {
     .setTitle('Veterinaria API')
     .setDescription(
       'API REST para la gestión integral de una clínica veterinaria. ' +
-      'Permite administrar propietarios, mascotas, medicamentos y recetas.',
+      'Permite administrar propietarios, mascotas, veterinarios, ' +
+      'medicamentos, recetas e historiales de visitas. ' +
+      'Incluye autenticación JWT y autorización por roles.',
     )
     .setVersion('1.0.0')
-    .addTag('Medicamentos', 'Gestión del inventario de medicamentos.')
-    .addTag('Recetas', 'Gestión de recetas y tratamientos veterinarios.')
+    .addBearerAuth()
+    .addTag('Autenticación', 'Registro e inicio de sesión.')
+    .addTag('Propietarios', 'Gestión de propietarios.')
     .addTag('Mascotas', 'Registro y administración de mascotas.')
-    .addTag('Propietarios', 'Registro y administración de propietarios.')
+    .addTag('Veterinarios', 'Gestión del personal veterinario.')
+    .addTag('Medicamentos', 'Gestión del inventario.')
+    .addTag('Recetas', 'Recetas y tratamientos veterinarios.')
+    .addTag('Historial de visitas', 'Consultas y antecedentes clínicos.')
     .build();
 
   const documentFactory = () =>
